@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Open Me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      border: 1.5px solid #fff;
+      padding: 18px 28px;
+      color: #fff;
+      letter-spacing: 3px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.4s ease;
+    }
+
+    .box:hover {
+      background: #fff;
+      color: #000;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" onclick="openTicket()">
+    OPEN ME
+  </div>
+
+  <script>
+    function openTicket() {
+      window.location.href = "ticket.html";
+    }
+  </script>
+
+</body>
+</html>

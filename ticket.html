@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Concert Ticket</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Page setup */
+    body {
+      height: 100vh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Wrapper handles hovering */
+    .ticket-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Ticket image */
+    .ticket {
+      width: 90vw;
+      max-width: 1000px;
+      height: auto;
+      display: block;
+
+      /* PERMANENT SLANT */
+      transform: rotate(-6deg);
+
+      /* Depth */
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(255, 0, 0, 0.18);
+    }
+
+    /* Floating animation */
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-20px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ticket-wrapper">
+    <!-- MAKE SURE ticket.png IS IN THE SAME FOLDER -->
+    <img src="ticket.png" alt="Concert Ticket" class="ticket">
+  </div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    /* Soft falling confetti */
+    setInterval(() => {
+      confetti({
+        particleCount: 2,
+        spread: 40,
+        startVelocity: 4,
+        scalar: 0.6,
+        colors: ['#ffffff', '#ff2e2e'],
+        origin: { x: Math.random(), y: 0 }
+      });
+    }, 700);
+  </script>
+
+</body>
+</html>
